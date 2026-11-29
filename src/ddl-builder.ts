@@ -8,24 +8,11 @@ import {
 import { ChangeColumnOptions } from '@riao/dbal/ddl/alter-table';
 import { PostgresSqlBuilder } from './sql-builder';
 import { PostgresQueryBuilder } from './query-builder';
+import { postgresColumnTypes } from './column-types';
 
 export class PostgresDataDefinitionBuilder extends DataDefinitionBuilder {
 	protected queryBuilderType = PostgresQueryBuilder;
-
-	public constructor() {
-		super();
-
-		this.columnTypes = <any>{
-			...this.columnTypes,
-			TINYINT: 'SMALLINT',
-			DOUBLE: 'REAL',
-			TIMESTAMP: 'TIMESTAMPTZ',
-			BLOB: 'BYTEA',
-			SMALLSERIAL: 'SMALLSERIAL',
-			SERIAL: 'SERIAL',
-			BIGSERIAL: 'BIGSERIAL',
-		};
-	}
+	protected columnTypes = { ...postgresColumnTypes };
 
 	public getSqlType() {
 		return PostgresSqlBuilder;
