@@ -7,8 +7,11 @@ import {
 import { PostgresSqlBuilder } from './sql-builder';
 import { DatabaseFunction } from '@riao/dbal/functions/function-token';
 import { SetOptions } from '@riao/dbal/dml/set-options';
+import { postgresColumnTypes } from './column-types';
 
 export class PostgresQueryBuilder extends DatabaseQueryBuilder {
+	protected columnTypes = { ...postgresColumnTypes };
+
 	public getSqlType() {
 		return PostgresSqlBuilder;
 	}
